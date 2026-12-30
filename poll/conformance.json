@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "查询、失败恢复与核对完成",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "pip", "version": "26.1", "requires_python": ">=3.10"}}, "reviewed": "26.0\n26.10\n"}, "error": null}},
+          "push": [],
+          "expect": {
+            "observations": [
+              {"source": "packages", "item": "26.1", "key": "26.1", "event": "version.new", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "active", "blocked": false, "reason": "", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": [
+              {"step": "@workflow.md#Check pip", "key": "26.1", "kind": "new", "event": "version.new", "message": {"version": "26.1", "python": ">=3.10"}, "origin": null}
+            ]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "pip", "version": "26.1", "requires_python": ">=3.10"}}, "reviewed": "26.0\n26.10\n"}, "error": null}},
+          "push": [],
+          "expect": {
+            "observations": [
+              {"source": "packages", "item": "26.1", "key": "26.1", "event": "version.new", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "active", "blocked": false, "reason": "", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": []
+          }
+        },
+        {
+          "at": 2,
+          "queries": {"packages": {"input": {"error": "fixture: PyPI unavailable"}, "error": "OSError: fixture: PyPI unavailable"}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "active", "blocked": true, "reason": "", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": []
+          }
+        },
+        {
+          "at": 3,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "not-pip", "version": "26.1", "requires_python": ">=3.10"}}, "reviewed": "26.0\n26.10\n"}, "error": "ValueError: invalid pip metadata"}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "active", "blocked": true, "reason": "", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": []
+          }
+        },
+        {
+          "at": 4,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "pip", "version": "", "requires_python": ">=3.10"}}, "reviewed": "26.0\n26.10\n"}, "error": "ValueError: invalid pip metadata"}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "active", "blocked": true, "reason": "", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": []
+          }
+        },
+        {
+          "at": 5,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "pip", "version": "26.1", "requires_python": ">=3.10"}}, "reviewed": "26.0\n26.10\n"}, "error": null}},
+          "push": [],
+          "expect": {
+            "observations": [
+              {"source": "packages", "item": "26.1", "key": "26.1", "event": "version.new", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "active", "blocked": false, "reason": "", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": []
+          }
+        },
+        {
+          "at": 6,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "pip", "version": "26.1", "requires_python": ">=3.10"}}, "reviewed": "26.0\n26.1\r\n"}, "error": null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "done", "blocked": false, "reason": "item left the application's pending list", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "仅跟踪最新版",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "pip", "version": "26.1", "requires_python": ">=3.10"}}, "reviewed": "26.0\n26.10\n"}, "error": null}},
+          "push": [],
+          "expect": {
+            "observations": [
+              {"source": "packages", "item": "26.1", "key": "26.1", "event": "version.new", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "active", "blocked": false, "reason": "", "message": {"version": "26.1", "python": ">=3.10"}}
+            ],
+            "notices": [
+              {"step": "@workflow.md#Check pip", "key": "26.1", "kind": "new", "event": "version.new", "message": {"version": "26.1", "python": ">=3.10"}, "origin": null}
+            ]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"packages": {"input": {"metadata": {"info": {"name": "pip", "version": "26.2", "requires_python": ">=3.11"}}, "reviewed": "26.0\n26.10\n"}, "error": null}},
+          "push": [],
+          "expect": {
+            "observations": [
+              {"source": "packages", "item": "26.2", "key": "26.2", "event": "version.new", "message": {"version": "26.2", "python": ">=3.11"}}
+            ],
+            "events": [],
+            "tasks": [
+              {"source": "packages", "step": "check-pip", "key": "26.1", "state": "done", "blocked": false, "reason": "item left the application's pending list", "message": {"version": "26.1", "python": ">=3.10"}},
+              {"source": "packages", "step": "check-pip", "key": "26.2", "state": "active", "blocked": false, "reason": "", "message": {"version": "26.2", "python": ">=3.11"}}
+            ],
+            "notices": [
+              {"step": "@workflow.md#Check pip", "key": "26.2", "kind": "new", "event": "version.new", "message": {"version": "26.2", "python": ">=3.11"}, "origin": null}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
