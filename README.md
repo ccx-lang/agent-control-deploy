@@ -27,6 +27,15 @@ echo '{"version":1,"source":"documents","id":"demo-result","type":"document.revi
 ```
 
 ## PyPI 查询
+
+安装框架后，从仓库根目录执行离线验收：
+
+```sh
+./run poll test poll/conformance.json
+```
+
+用例以合成元数据和核对清单验证首次派发、重复查询、查询失败时保留待办、核对后完成，以及最新版被取代时的行为。测试不访问 PyPI，不读取实际的 `reviewed.txt` 或应用状态库。
+
 poll 从 PyPI 读取 pip 最新版。新库首次启动默认派发，若已核对可先把该版本单独一行写入 poll/reviewed.txt。只在尚未完成的版本上移出标记测试。收到任务后记录 Python 要求至 poll/report.md，追加版本到清单，等下一轮查询后检查 pending。已完成版本在同一库中不会因删除标记而重新派发。仅跟踪最新版，版本被取代也会退出待办。
 
 ## GitHub 协作
