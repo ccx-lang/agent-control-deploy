@@ -1,0 +1,12 @@
+.venv/
+framework/
+state/
+__pycache__/
+*.log
+*.db*
+*.sqlite*
+report.md
+reviewed.txt
+.env*
+*.pem
+*.key
