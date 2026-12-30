@@ -31,7 +31,7 @@ echo '{"version":1,"source":"documents","id":"demo-result","type":"document.revi
 安装框架后，从仓库根目录执行离线验收：
 
 ```sh
-./run poll test poll/conformance.json
+./run poll test
 ```
 
 用例以合成元数据和核对清单验证首次派发、重复查询、查询失败时保留待办、核对后完成，以及最新版被取代时的行为。测试不访问 PyPI，不读取实际的 `reviewed.txt` 或应用状态库。
