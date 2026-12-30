@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "pull.reviewed",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":6,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/6","labels":[{"name":"status:review"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/6/timeline?per_page=100":[{"id":60,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:review"}},{"id":61,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"6","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","event":"pull.reviewed","message":{"pull":"#6"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"active","blocked":false,"reason":"","message":{"pull":"#6"}}],
+            "notices": [{"step":"@lead.md#处理审核结论","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","kind":"new","event":"pull.reviewed","message":{"pull":"#6"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":6,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/6","labels":[{"name":"status:review"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/6/timeline?per_page=100":[{"id":60,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:review"}},{"id":61,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"6","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","event":"pull.reviewed","message":{"pull":"#6"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"active","blocked":false,"reason":"","message":{"pull":"#6"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 2,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":{"error":"fixture: GitHub unavailable"}},"error":"OSError: fixture: GitHub unavailable"}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"active","blocked":true,"reason":"","message":{"pull":"#6"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 3,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"pull":"#6"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "pull.approved",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":7,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/7","labels":[{"name":"status:approved"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/7/timeline?per_page=100":[{"id":70,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:approved"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"7","key":"[\"fixture:repository\",\"pull\",7,70,\"fixture-head\"]","event":"pull.approved","message":{"pull":"#7"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"verify-release","key":"[\"fixture:repository\",\"pull\",7,70,\"fixture-head\"]","state":"active","blocked":false,"reason":"","message":{"pull":"#7"}}],
+            "notices": [{"step":"@lead.md#核对合并","key":"[\"fixture:repository\",\"pull\",7,70,\"fixture-head\"]","kind":"new","event":"pull.approved","message":{"pull":"#7"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"verify-release","key":"[\"fixture:repository\",\"pull\",7,70,\"fixture-head\"]","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"pull":"#7"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "issue.blocked",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":8,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/8","labels":[{"name":"status:blocked"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues/8/timeline?per_page=100":[{"id":80,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:blocked"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"8","key":"[\"fixture:repository\",\"issue\",8,80,null]","event":"issue.blocked","message":{"issue":"#8"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"resolve-block","key":"[\"fixture:repository\",\"issue\",8,80,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#8"}}],
+            "notices": [{"step":"@lead.md#处理阻塞","key":"[\"fixture:repository\",\"issue\",8,80,null]","kind":"new","event":"issue.blocked","message":{"issue":"#8"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"resolve-block","key":"[\"fixture:repository\",\"issue\",8,80,null]","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"issue":"#8"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "pull.blocked",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":9,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/9","labels":[{"name":"status:blocked"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/9/timeline?per_page=100":[{"id":90,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:blocked"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"9","key":"[\"fixture:repository\",\"pull\",9,90,\"fixture-head\"]","event":"pull.blocked","message":{"pull":"#9"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"resolve-block","key":"[\"fixture:repository\",\"pull\",9,90,\"fixture-head\"]","state":"active","blocked":false,"reason":"","message":{"pull":"#9"}}],
+            "notices": [{"step":"@lead.md#处理阻塞","key":"[\"fixture:repository\",\"pull\",9,90,\"fixture-head\"]","kind":"new","event":"pull.blocked","message":{"pull":"#9"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"resolve-block","key":"[\"fixture:repository\",\"pull\",9,90,\"fixture-head\"]","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"pull":"#9"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "当前审核忽略评论和其他结论，撤销结论后结束交接",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":6,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/6","labels":[{"name":"status:review"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/6/timeline?per_page=100":[{"id":60,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:review"}},{"id":61,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"6","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","event":"pull.reviewed","message":{"pull":"#6"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"active","blocked":false,"reason":"","message":{"pull":"#6"}}],
+            "notices": [{"step":"@lead.md#处理审核结论","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","kind":"new","event":"pull.reviewed","message":{"pull":"#6"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":6,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/6","labels":[{"name":"status:review"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/6/timeline?per_page=100":[{"id":60,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:review"}},{"id":61,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}},{"id":62,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"commented","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}},{"id":63,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"old-head","user":{"login":"fixture-reviewer[bot]"}},{"id":64,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"earlier-head","user":{"login":"fixture-reviewer[bot]"}},{"id":65,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"changes_requested","commit_id":"fixture-head","user":{"login":"external-reviewer"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"6","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","event":"pull.reviewed","message":{"pull":"#6"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"active","blocked":false,"reason":"","message":{"pull":"#6"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 2,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":6,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/6","labels":[{"name":"status:review"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/6/timeline?per_page=100":[{"id":60,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:review"}},{"id":61,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}},{"id":62,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"commented","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}},{"id":63,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"old-head","user":{"login":"fixture-reviewer[bot]"}},{"id":64,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"earlier-head","user":{"login":"fixture-reviewer[bot]"}},{"id":65,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"changes_requested","commit_id":"fixture-head","user":{"login":"external-reviewer"}},{"id":66,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"changes_requested","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"6","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:66","event":"pull.reviewed","message":{"pull":"#6"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"cancelled","blocked":false,"reason":"GitHub review was withdrawn or superseded","message":{"pull":"#6"}},{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:66","state":"active","blocked":false,"reason":"","message":{"pull":"#6"}}],
+            "notices": [{"step":"@lead.md#处理审核结论","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:66","kind":"new","event":"pull.reviewed","message":{"pull":"#6"},"origin":null}]
+          }
+        },
+        {
+          "at": 3,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":6,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/6","labels":[{"name":"status:review"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues/6/timeline?per_page=100":[{"id":60,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:review"}},{"id":61,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}},{"id":62,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"commented","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}},{"id":63,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"old-head","user":{"login":"fixture-reviewer[bot]"}},{"id":64,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"approved","commit_id":"earlier-head","user":{"login":"fixture-reviewer[bot]"}},{"id":65,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"changes_requested","commit_id":"fixture-head","user":{"login":"external-reviewer"}},{"id":66,"event":"reviewed","created_at":"2026-01-01T00:00:00Z","state":"dismissed","commit_id":"fixture-head","user":{"login":"fixture-reviewer[bot]"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"6","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]","event":"pull.review","message":{"pull":"#6"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:61","state":"cancelled","blocked":false,"reason":"GitHub review was withdrawn or superseded","message":{"pull":"#6"}},{"source":"github","step":"receive-review","key":"[\"fixture:repository\",\"pull\",6,60,\"fixture-head\"]:66","state":"cancelled","blocked":false,"reason":"GitHub review was withdrawn or superseded","message":{"pull":"#6"}}],
+            "notices": []
+          }
+        }
+      ]
+    }
+  ]
+}

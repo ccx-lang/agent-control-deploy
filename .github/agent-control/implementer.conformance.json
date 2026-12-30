@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "issue.ready",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:ready"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"1","key":"[\"fixture:repository\",\"issue\",1,10,null]","event":"issue.ready","message":{"issue":"#1"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#1"}}],
+            "notices": [{"step":"@implementer.md#实现 Issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","kind":"new","event":"issue.ready","message":{"issue":"#1"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:ready"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"1","key":"[\"fixture:repository\",\"issue\",1,10,null]","event":"issue.ready","message":{"issue":"#1"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 2,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":{"error":"fixture: GitHub unavailable"}},"error":"OSError: fixture: GitHub unavailable"}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":true,"reason":"","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 3,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "issue.in-progress",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":2,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/2","labels":[{"name":"status:in-progress"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/2/timeline?per_page=100":[{"id":20,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:in-progress"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"2","key":"[\"fixture:repository\",\"issue\",2,20,null]","event":"issue.in-progress","message":{"issue":"#2"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",2,20,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#2"}}],
+            "notices": [{"step":"@implementer.md#实现 Issue","key":"[\"fixture:repository\",\"issue\",2,20,null]","kind":"new","event":"issue.in-progress","message":{"issue":"#2"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",2,20,null]","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"issue":"#2"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "pull.changes",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[{"number":3,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/3","labels":[{"name":"status:changes"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}},{"number":30,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/30","labels":[{"name":"status:changes"}],"user":{"login":"alpha-contributor"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}},{"number":31,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/31","labels":[{"name":"status:changes"}],"user":{"login":"zeta-contributor"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"}}],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/3/timeline?per_page=100":[{"id":30,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:changes"}}],"issues/30/timeline?per_page=100":[{"id":300,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:changes"}}],"issues/31/timeline?per_page=100":[{"id":310,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:changes"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"3","key":"[\"fixture:repository\",\"pull\",3,30,\"fixture-head\"]","event":"pull.changes","message":{"pull":"#3"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"revise-pr","key":"[\"fixture:repository\",\"pull\",3,30,\"fixture-head\"]","state":"active","blocked":false,"reason":"","message":{"pull":"#3"}}],
+            "notices": [{"step":"@implementer.md#修改 PR","key":"[\"fixture:repository\",\"pull\",3,30,\"fixture-head\"]","kind":"new","event":"pull.changes","message":{"pull":"#3"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"revise-pr","key":"[\"fixture:repository\",\"pull\",3,30,\"fixture-head\"]","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"pull":"#3"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "item.withdrawn",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[{"number":4,"state":"closed","title":"Synthetic work","html_url":"https://example.invalid/items/4","labels":[{"name":"status:in-progress"}],"user":{"login":"fixture-implementer[bot]"},"state_reason":"not_planned"}],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/4/timeline?per_page=100":[{"event":"closed","id":40,"created_at":"2026-01-01T00:00:00Z"}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"4","key":"[\"fixture:repository\",\"issue\",4,\"withdrawn\",40]","event":"item.withdrawn","message":{"issue":"#4"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"stop-work","key":"[\"fixture:repository\",\"issue\",4,\"withdrawn\",40]","state":"active","blocked":false,"reason":"","message":{"issue":"#4"}}],
+            "notices": [{"step":"@implementer.md#停止工作","key":"[\"fixture:repository\",\"issue\",4,\"withdrawn\",40]","kind":"new","event":"item.withdrawn","message":{"issue":"#4"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"stop-work","key":"[\"fixture:repository\",\"issue\",4,\"withdrawn\",40]","state":"done","blocked":false,"reason":"GitHub withdrawal no longer needs acknowledgment","message":{"issue":"#4"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "互斥状态阻塞待办，撤去所有状态后结束",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:ready"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"1","key":"[\"fixture:repository\",\"issue\",1,10,null]","event":"issue.ready","message":{"issue":"#1"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#1"}}],
+            "notices": [{"step":"@implementer.md#实现 Issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","kind":"new","event":"issue.ready","message":{"issue":"#1"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:ready"},{"name":"status:blocked"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}},{"id":11,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:blocked"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":true,"reason":"GitHub item has incompatible or multiple status labels","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 2,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}},{"id":12,"event":"unlabeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"cancelled","blocked":false,"reason":"GitHub label or revision was withdrawn","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "撤回 PR 须经详情确认已关闭且未合并",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[{"number":15,"state":"closed","title":"Synthetic work","html_url":"https://example.invalid/items/15","labels":[{"name":"status:changes"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"},"pull_request":{"merged_at":null}},{"number":16,"state":"closed","title":"Synthetic work","html_url":"https://example.invalid/items/16","labels":[{"name":"status:changes"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"},"pull_request":{"merged_at":null}},{"number":17,"state":"closed","title":"Synthetic work","html_url":"https://example.invalid/items/17","labels":[{"name":"status:changes"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"},"pull_request":{"merged_at":null}},{"number":18,"state":"closed","title":"Synthetic work","html_url":"https://example.invalid/items/18","labels":[{"name":"status:changes"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"},"pull_request":{"merged_at":null}},{"number":14,"state":"closed","title":"Synthetic work","html_url":"https://example.invalid/items/14","labels":[{"name":"status:changes"}],"user":{"login":"fixture-implementer[bot]"},"draft":false,"head":{"sha":"fixture-head"},"base":{"ref":"main"},"pull_request":{"merged_at":null}}],"pulls/14":[{"state":"closed","merged":false}],"issues/14/timeline?per_page=100":[{"event":"closed","id":140,"created_at":"2026-01-01T00:00:00Z"}],"pulls/15":[{"state":"open","merged":false}],"issues/15/timeline?per_page=100":[{"event":"closed","id":150,"created_at":"2026-01-01T00:00:00Z"}],"pulls/16":[{"state":"closed","merged":true}],"issues/16/timeline?per_page=100":[{"event":"closed","id":160,"created_at":"2026-01-01T00:00:00Z"}],"pulls/17":[{"state":"closed"}],"issues/17/timeline?per_page=100":[{"event":"closed","id":170,"created_at":"2026-01-01T00:00:00Z"}],"pulls/18":[{"state":"closed","merged":false}],"issues/18/timeline?per_page=100":[{"event":"closed","id":180,"created_at":"2026-01-01T00:00:00Z"},{"event":"reopened","id":181,"created_at":"2026-01-01T00:00:01Z"}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"14","key":"[\"fixture:repository\",\"pull\",14,\"withdrawn\",140]","event":"item.withdrawn","message":{"pull":"#14"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"stop-work","key":"[\"fixture:repository\",\"pull\",14,\"withdrawn\",140]","state":"active","blocked":false,"reason":"","message":{"pull":"#14"}}],
+            "notices": [{"step":"@implementer.md#停止工作","key":"[\"fixture:repository\",\"pull\",14,\"withdrawn\",140]","kind":"new","event":"item.withdrawn","message":{"pull":"#14"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"stop-work","key":"[\"fixture:repository\",\"pull\",14,\"withdrawn\",140]","state":"done","blocked":false,"reason":"GitHub withdrawal no longer needs acknowledgment","message":{"pull":"#14"}}],
+            "notices": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "主管阻塞暂停待办，恢复后续用已领取的任务",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:ready"},{"name":"bug"},{"name":"triage"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}},{"id":90,"event":"labeled","created_at":"2026-01-01T00:00:01Z","label":{"name":"bug"}},{"id":91,"event":"labeled","created_at":"2026-01-01T00:00:01Z","label":{"name":"triage"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"1","key":"[\"fixture:repository\",\"issue\",1,10,null]","event":"issue.ready","message":{"issue":"#1"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#1"}}],
+            "notices": [{"step":"@implementer.md#实现 Issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","kind":"new","event":"issue.ready","message":{"issue":"#1"},"origin":null}]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:in-progress"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}},{"id":11,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:in-progress"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"1","key":"[\"fixture:repository\",\"issue\",1,10,null]","event":"issue.in-progress","message":{"issue":"#1"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 2,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:blocked"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}},{"id":11,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:in-progress"}},{"id":12,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:blocked"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"1","key":"[\"fixture:repository\",\"issue\",1,12,null]","event":"issue.blocked","message":{"issue":"#1"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"hold","blocked":false,"reason":"GitHub item is blocked","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        },
+        {
+          "at": 3,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[{"number":1,"state":"open","title":"Synthetic work","html_url":"https://example.invalid/items/1","labels":[{"name":"status:in-progress"}],"user":{"login":"fixture-implementer[bot]"}}],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[],"issues/1/timeline?per_page=100":[{"id":10,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:ready"}},{"id":11,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:in-progress"}},{"id":12,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:blocked"}},{"id":13,"event":"labeled","created_at":"2026-01-01T00:00:00Z","label":{"name":"status:in-progress"}}]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [{"source":"github","item":"1","key":"[\"fixture:repository\",\"issue\",1,10,null]","event":"issue.in-progress","message":{"issue":"#1"}}],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"active","blocked":false,"reason":"","message":{"issue":"#1"}}],
+            "notices": [{"step":"@implementer.md#实现 Issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","kind":"resumed","event":"issue.in-progress","message":{"issue":"#1"},"origin":null}]
+          }
+        },
+        {
+          "at": 4,
+          "queries": {"github":{"input":{"issues?state=open&per_page=100":[],"pulls?state=open&per_page=100":[],"issues?state=closed&labels=status:in-progress&per_page=100":[],"issues?state=closed&labels=status:changes&per_page=100":[]},"error":null}},
+          "push": [],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [{"source":"github","step":"implement-issue","key":"[\"fixture:repository\",\"issue\",1,10,null]","state":"cancelled","blocked":false,"reason":"GitHub item closed","message":{"issue":"#1"}}],
+            "notices": []
+          }
+        }
+      ]
+    }
+  ]
+}

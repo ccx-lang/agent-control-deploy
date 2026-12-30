@@ -28,3 +28,9 @@ echo '{"version":1,"source":"documents","id":"demo-result","type":"document.revi
 
 ## PyPI 查询
 poll 从 PyPI 读取 pip 最新版。新库首次启动默认派发，若已核对可先把该版本单独一行写入 poll/reviewed.txt。只在尚未完成的版本上移出标记测试。收到任务后记录 Python 要求至 poll/report.md，追加版本到清单，等下一轮查询后检查 pending。已完成版本在同一库中不会因删除标记而重新派发。仅跟踪最新版，版本被取代也会退出待办。
+
+## GitHub 协作
+
+主管、实现者和审核者按 [GitHub 协作配置](docs/github-collaboration.md)部署并运行各自的监听。
+
+协作配置来自 [框架提交 `23208a2`](https://github.com/ccx-lang/agent-control/tree/23208a28503efd61960ababdf8f239d2847b9c2d)。启动角色监听时使用该提交或兼容版本安装的 `agent-control`。
