@@ -49,6 +49,73 @@
           }
         }
       ]
+    },
+    {
+      "name": "两个审核待办按业务键分别完成",
+      "moments": [
+        {
+          "at": 0,
+          "queries": {},
+          "push": [
+            {"version":1,"source":"documents","id":"request-a","type":"document.review_requested","data":{"key":"document-a","path":"release-a.md"}},
+            {"version":1,"source":"documents","id":"request-b","type":"document.review_requested","data":{"key":"document-b","path":"release-b.md"}}
+          ],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source":"documents","step":"review-document","key":"document-a","state":"active","blocked":false,"reason":"","message":null},
+              {"source":"documents","step":"review-document","key":"document-b","state":"active","blocked":false,"reason":"","message":null}
+            ],
+            "notices": [
+              {"step":"@workflow.md#Release checklist","key":"document-a","kind":"new","event":"document.review_requested","message":null,"origin":null},
+              {"step":"@workflow.md#Release checklist","key":"document-b","kind":"new","event":"document.review_requested","message":null,"origin":null}
+            ]
+          }
+        },
+        {
+          "at": 1,
+          "queries": {},
+          "push": [{"version":1,"source":"documents","id":"done-other","type":"document.reviewed","data":{"key":"document-other"}}],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source":"documents","step":"review-document","key":"document-a","state":"active","blocked":false,"reason":"","message":null},
+              {"source":"documents","step":"review-document","key":"document-b","state":"active","blocked":false,"reason":"","message":null}
+            ],
+            "notices": []
+          }
+        },
+        {
+          "at": 2,
+          "queries": {},
+          "push": [{"version":1,"source":"documents","id":"done-b","type":"document.reviewed","data":{"key":"document-b"}}],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source":"documents","step":"review-document","key":"document-a","state":"active","blocked":false,"reason":"","message":null},
+              {"source":"documents","step":"review-document","key":"document-b","state":"done","blocked":false,"reason":"matching completion event received","message":null}
+            ],
+            "notices": []
+          }
+        },
+        {
+          "at": 3,
+          "queries": {},
+          "push": [{"version":1,"source":"documents","id":"done-a","type":"document.reviewed","data":{"key":"document-a"}}],
+          "expect": {
+            "observations": [],
+            "events": [],
+            "tasks": [
+              {"source":"documents","step":"review-document","key":"document-a","state":"done","blocked":false,"reason":"matching completion event received","message":null},
+              {"source":"documents","step":"review-document","key":"document-b","state":"done","blocked":false,"reason":"matching completion event received","message":null}
+            ],
+            "notices": []
+          }
+        }
+      ]
     }
   ]
 }
