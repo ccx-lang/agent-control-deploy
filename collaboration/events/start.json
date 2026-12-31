@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source": "documents",
+  "id": "release-142-request",
+  "type": "document.write_requested",
+  "data": {"key": "release-142", "brief": "work/reference.md", "criteria": "work/acceptance.md"}
+}

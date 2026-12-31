@@ -1,0 +1,6 @@
+{
+  "documents": {
+    "document.write_requested": {"step": "@workflow.md#起草发布说明", "done": "document.accepted"},
+    "document.changes_requested": {"step": "@workflow.md#修订发布说明", "done": "document.revised"}
+  }
+}

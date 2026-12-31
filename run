@@ -6,4 +6,4 @@ shift
 mkdir -p state
 root=$PWD
 cd "$app"
-exec "$root/.venv/bin/agent-control" control.py "$@" --state "$root/state/$app.db"
+exec agent-control control.py "$@" --state "$root/state/$app.db"
