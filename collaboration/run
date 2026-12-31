@@ -9,4 +9,7 @@ shift
 state_dir=${AGENT_CONTROL_SCENARIO_STATE:-"$root/state"}
 mkdir -p "$state_dir"
 state_dir=$(cd "$state_dir" && pwd)
+if [ -n "${UV_TOOL_BIN_DIR:-}" ]; then
+    exec "$UV_TOOL_BIN_DIR/agent-control" "$root/$role/control.py" "$@" --state "$state_dir/$role.sqlite3"
+fi
 exec agent-control "$root/$role/control.py" "$@" --state "$state_dir/$role.sqlite3"
