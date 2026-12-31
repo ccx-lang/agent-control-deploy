@@ -45,3 +45,4 @@ poll 从 PyPI 读取 pip 最新版。新库首次启动默认派发，若已核�
 主管、实现者和审核者按 [GitHub 协作配置](docs/github-collaboration.md)部署并运行各自的监听。
 
 协作配置来自 [框架提交 `23208a2`](https://github.com/ccx-lang/agent-control/tree/23208a28503efd61960ababdf8f239d2847b9c2d)。启动角色监听时使用该提交或兼容版本安装的 `agent-control`。
+本仓库已用安装版 GitHub 应用 1.0.1 完成一次协作验证。
