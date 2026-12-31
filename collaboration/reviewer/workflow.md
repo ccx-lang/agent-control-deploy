@@ -1,9 +1,9 @@
-# Reviewer workflow
+# 审核流程
 
-## Review release notes
+## 审核发布说明
 
 - 编号: review
 - 依赖: documents
-- 技能: @skills.md#Review a release draft
+- 技能: @skills.md#核对发布说明
 
-Review the submitted notes and hand the outcome back to the writer.
+审核送来的发布说明，将结果交给写作会话。

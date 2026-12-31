@@ -1,5 +1,5 @@
-# Acceptance criteria
+# 验收标准
 
-The release notes must give version 1.4.2, state which installation channel is being released, name the release owner as Release Engineering, and give an exact rollback command. For this synthetic release, the rollback command is `acme release rollback 1.4.1`. Treat the command as text. Do not run it.
+发布说明应写明版本 1.4.2、稳定软件包渠道、负责人发布工程团队（Release Engineering）和准确的回滚命令 `acme release rollback 1.4.1`。演练把命令作为文档中的文字进行审核。
 
-The exercise expects an early draft and a review of the actual evidence. The reviewer identifies concrete gaps and accepts a revision only once it meets every criterion.
+写作角色先提供初稿，由审核角色读稿并指出具体缺项。修订稿满足所有标准后通过。

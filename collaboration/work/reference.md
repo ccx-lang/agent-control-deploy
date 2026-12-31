@@ -1,3 +1,3 @@
-# Release brief
+# 发布简报
 
-Version 1.4.2 will be rolled out through the stable package channel. Release Engineering owns the release and its rollback. During the staged rollout, include the exact rollback command in the published notes so support can hand it to the release owner.
+版本 1.4.2 将分阶段发布到稳定软件包渠道，由发布工程团队负责发布和回滚。发布说明中要提供准确的回滚命令，方便支持团队交接给发布负责人。

@@ -26,7 +26,7 @@
               {"source":"documents","step":"review","key":"release-142-review-1","state":"active","blocked":false,"reason":"","message":null}
             ],
             "notices": [
-              {"step":"@workflow.md#Review release notes","key":"release-142-review-1","kind":"new","event":"document.review_requested","message":null,"origin":null}
+              {"step":"@workflow.md#审核发布说明","key":"release-142-review-1","kind":"new","event":"document.review_requested","message":null,"origin":null}
             ]
           }
         },
@@ -55,7 +55,7 @@
               {"source":"documents","step":"review","key":"release-142-review-2","state":"active","blocked":false,"reason":"","message":null}
             ],
             "notices": [
-              {"step":"@workflow.md#Review release notes","key":"release-142-review-2","kind":"new","event":"document.review_requested","message":null,"origin":null}
+              {"step":"@workflow.md#审核发布说明","key":"release-142-review-2","kind":"new","event":"document.review_requested","message":null,"origin":null}
             ]
           }
         },

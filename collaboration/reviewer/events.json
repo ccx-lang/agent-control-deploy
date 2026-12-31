@@ -1,5 +1,5 @@
 {
   "documents": {
-    "document.review_requested": {"step": "@workflow.md#Review release notes", "done": "document.reviewed"}
+    "document.review_requested": {"step": "@workflow.md#审核发布说明", "done": "document.reviewed"}
   }
 }

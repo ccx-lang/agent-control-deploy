@@ -1,17 +1,17 @@
-# Writer workflow
+# 写作流程
 
-## Draft release notes
+## 起草发布说明
 
 - 编号: draft
 - 依赖: documents
-- 技能: @skills.md#Draft and request a review
+- 技能: @skills.md#起草并送审
 
-Draft the notes and send them to the reviewer.
+起草发布说明并交给审核会话。
 
-## Correct release notes
+## 修订发布说明
 
 - 编号: correct
 - 依赖: documents
-- 技能: @skills.md#Address review findings
+- 技能: @skills.md#处理审核意见
 
-Read the findings, revise the notes and request a second review.
+读取审核意见，修订后再次送审。

@@ -26,7 +26,7 @@
               {"source":"documents","step":"draft","key":"release-142","state":"active","blocked":false,"reason":"","message":null}
             ],
             "notices": [
-              {"step":"@workflow.md#Draft release notes","key":"release-142","kind":"new","event":"document.write_requested","message":null,"origin":null}
+              {"step":"@workflow.md#起草发布说明","key":"release-142","kind":"new","event":"document.write_requested","message":null,"origin":null}
             ]
           }
         },
@@ -55,7 +55,7 @@
               {"source":"documents","step":"draft","key":"release-142","state":"active","blocked":false,"reason":"","message":null}
             ],
             "notices": [
-              {"step":"@workflow.md#Correct release notes","key":"release-142-correction","kind":"new","event":"document.changes_requested","message":null,"origin":null}
+              {"step":"@workflow.md#修订发布说明","key":"release-142-correction","kind":"new","event":"document.changes_requested","message":null,"origin":null}
             ]
           }
         },

@@ -1,11 +1,11 @@
-# Reviewer skills
+# 审核 Skill
 
-## Review a release draft
+## 核对发布说明
 
-Read the file and acceptance criteria named in the task. Judge the document against each requirement. Save findings in `work/review-v1.md` or `work/review-v2.md`, matching the submitted revision.
+阅读待办所指的文件和验收标准，逐项核对。初稿的意见写到 `work/review-v1.md`，修订稿的意见写到 `work/review-v2.md`。
 
-Send events using `./run writer emit --event-file FILE` or `./run reviewer emit --event-file FILE` as appropriate. Put JSON files in the ignored state directory. Every envelope uses `"version": 1`, `"source": "documents"`, a unique `id`, a `type` and a `data` object with a `key`.
+将结果事件 JSON 保存到 `state/` 或指定的状态目录。每个事件都采用 `"version": 1`、`"source": "documents"`、唯一的 `id`、`type` 和含 `key` 的 `data` 对象。
 
-- To request changes, send the writer `document.changes_requested` with the new key `release-142-correction` and include `release`, `path`, `criteria` and `report` in `data`. Use a stable event ID such as `release-142-changes-1`.
-- To accept a satisfactory draft, send the writer `document.accepted` with the original release as `data.key`, the accepted `path` and `report`. Use a new event ID such as `release-142-accepted`.
-- For either result, mark the current reviewer task done by sending `document.reviewed` to the reviewer with `data.key` equal to the current review request's key and a new event ID. Leave the listener running for the next revision and end the turn.
+- 要求修订时，用 `./run writer emit --event-file FILE` 发送 `document.changes_requested`。新业务键用 `release-142-correction`，在 `data` 中带上 `release`、`path`、`criteria` 和 `report`。事件 ID 用稳定的值，例如 `release-142-changes-1`。
+- 符合全部标准时，用同一个写作入口发送 `document.accepted`，`data.key` 用原发布事项键，同时带上通过的 `path` 和 `report`。事件 ID 用新值，例如 `release-142-accepted`。
+- 发出任一结果后，用 `./run reviewer emit --event-file FILE` 向审核监听发送 `document.reviewed`。使用新的事件 ID，并将当前审核请求的业务键填入 `data.key`。留下监听，结束当前回合。
