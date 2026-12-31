@@ -11,7 +11,14 @@ uv tool install git+https://github.com/ccx-lang/agent-control
 agent-control --version
 ```
 
-使用支持 `watch --announce-ready` 的版本。若当前版本较旧，按根目录 README 更新框架。使用独立工具目录时，场景的 `./run` 会使用 `UV_TOOL_BIN_DIR` 下的 `agent-control`。如果 `codex-monitor` 不在当前的 `PATH`，执行 `export PATH="$(uv tool dir --bin):$PATH"`。
+使用支持 `watch --announce-ready` 的版本。已安装较旧版本时，运行以下命令更新并核对版本。
+
+```sh
+uv tool install --upgrade git+https://github.com/ccx-lang/agent-control
+agent-control --version
+```
+
+使用独立工具目录时，场景的 `./run` 会使用 `UV_TOOL_BIN_DIR` 下的 `agent-control`。如果 `codex-monitor` 不在当前的 `PATH`，执行 `export PATH="$(uv tool dir --bin):$PATH"`。
 
 进入本检出的 `collaboration/` 安装 `codex-monitor`。已安装时可直接查看它的用法。
 
