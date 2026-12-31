@@ -24,7 +24,7 @@ codex-monitor --help
 
 ## 在两个终端打开 Codex
 
-从部署仓库根目录，在第一个终端启动写作会话。看到写作监听进入运行状态后，在第二个终端从同一仓库根目录执行同一条命令，启动审核会话。
+从部署仓库根目录，在第一个终端启动写作会话。写作会话收到启动通知并报告就绪后，在第二个终端从同一仓库根目录执行同一条命令，启动审核会话。
 
 ```sh
 codex -C collaboration --sandbox workspace-write --ask-for-approval on-request
