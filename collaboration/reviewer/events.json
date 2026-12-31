@@ -1,0 +1,5 @@
+{
+  "documents": {
+    "document.review_requested": {"step": "@workflow.md#Review release notes", "done": "document.reviewed"}
+  }
+}

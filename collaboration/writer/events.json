@@ -1,0 +1,6 @@
+{
+  "documents": {
+    "document.write_requested": {"step": "@workflow.md#Draft release notes", "done": "document.accepted"},
+    "document.changes_requested": {"step": "@workflow.md#Correct release notes", "done": "document.revised"}
+  }
+}

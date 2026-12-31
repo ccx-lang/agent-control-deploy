@@ -1,14 +1,28 @@
 # 发布审核与 pip 版本核对
-在 macOS 或 Linux 上使用 Python 3.9+、Git、curl。从部署仓库根目录执行以下命令。每个应用使用独立 SQLite 库，同一库只启动一个监听。
+
+在 macOS 或 Linux 使用 Python 3.9+、Git、curl 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装框架不需要 GitHub 账号。从部署仓库根目录执行以下命令。
+
 ```sh
-python3 -m venv .venv
-git clone https://github.com/ccx-lang/agent-control.git framework
-git -C framework checkout --detach e907062bfcc2466492cfefe1499b291dc3dcf371
-.venv/bin/python3 -m pip install ./framework
+uv tool install git+https://github.com/ccx-lang/agent-control
+agent-control --version
+```
+
+首次安装后若终端找不到命令，运行 `uv tool update-shell` 并重新打开终端。
+
+## 双会话文档审核
+
+在 [collaboration](collaboration/README.md) 启动两个 Codex 会话。写作会话起草发布说明，审核会话退回一次，写作会话修订后再次送审。会话通过本地事件交接，各用独立状态库。参加演练需要登录 Codex。[演练记录](docs/local-codex-rehearsal.md)
+
+## 单会话示例
+
+每个应用使用独立 SQLite 库，同一个库只启动一个监听。
+
+```sh
 ./run push check
 ./run push test
 ./run poll check --probe
 ```
+
 在两个终端分别执行 `./run push watch --listen 18776` 和 `./run poll watch`。如需在 Codex 接收通知，按 https://github.com/ccx-lang/codex-monitor 安装工具，使用支持 queue 的 CLI，改用以下命令。REMOTE 由部署者设置为自己的 app-server 地址。
 ```sh
 codex-monitor --remote "$REMOTE" --thread "$CODEX_THREAD_ID" --watch --name push -- ./run push watch --listen 18776
