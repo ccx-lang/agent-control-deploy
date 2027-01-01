@@ -10,3 +10,4 @@ reviewed.txt
 .env*
 *.pem
 *.key
+/.agent-control-worktrees/

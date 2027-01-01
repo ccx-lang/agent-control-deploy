@@ -1,0 +1,26 @@
+{
+  "files": {
+    "README.md": "1e158f4caf963db46c296b4180121acb69812808122d91b733554cf91ac9dc5d",
+    "app-setup.md": "ff0811f10f9f738c4fb7581a8ba38c80aeb2039e01371b0792ac3c5049af22c7",
+    "apps.json": "252893010a52f4a44ba6797765af30e39181717f572c6f77ccd6384fc103d7ee",
+    "claude-code-example.json": "970cb63258b80fdd8b2a27a383c6ebd158b320d1e19c2d15124f0e910430ea52",
+    "codex-example.rules": "dde2d832b9bc0218ade6cb0ed87cd15621dca2cb7be11e398c1bf49241f1d80f",
+    "drafts.json": "1977f9d8b96d7005d5ebbbed13acc512a9c169577701794a8c1019a241e75a8f",
+    "events.json": "024f6f21f5de77fda20aee93476f8e5c656b7accd82262963432a32ee9432dd8",
+    "github-skills.md": "14b0d215cbb02e0ca154716fb7ccdf512ea3006a5b586fd807d279d873be15fc",
+    "idle-prompts.md": "cc2603622fff343b3387db4ca8f6c9481f588e3fd03975f378982c466eac0fdf",
+    "idle.json": "1195644f0317e0689eedc3ee906d7d6196a326da5f2c77a07eb87e89c7ccc062",
+    "implementer.conformance.json": "627cc19ebc4b43174385994d85e6ef13781dfe909adfc38aaa65c5c4e6ecf29e",
+    "implementer.md": "52f7cf619ee77b4a4a3adf68a13ecf91746802083fbc501bccb0414c502a19be",
+    "labels.json": "d37fb7496f34b7a9672c33e9922b317d5dbc90e1b50b95d43bd68f920460d96f",
+    "lead.conformance.json": "024a5d29d6fab9a96e261eb36b166c14d2fbd153cc9fb297198b507783bdd238",
+    "lead.md": "77ef6effca3842af05c8ec4a3b200128d9004a89b6c0ef0327c1faf7caa5980b",
+    "listener.md": "4ad356f600af3190de3165fa973c66917fefa1b6504b15416d1380a88f538ab7",
+    "permissions.md": "4df3986944593eb93ad07dacc750f366f8c04fb3ad052babdff2eb2d9a1e8109",
+    "reviewer.conformance.json": "963cf42088bcb3edaa697de4387f2d796782fa690cd4192ff2e5afc2e0ce79b1",
+    "reviewer.md": "f990e27c36c82e7cc66472cbb941a2788495919cbad6d66d46b1e16b1194bde4",
+    "stalls.json": "ee8bb9c0d5c49390ac42e83c38c5c0a28dd227a8348f26b5dd3df36bf4cb2b1f"
+  },
+  "name": "github",
+  "version": "1.8.0"
+}

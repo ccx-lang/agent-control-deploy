@@ -1,0 +1,7 @@
+{
+  "ready": 600,
+  "in-progress": 3600,
+  "review": 1800,
+  "changes": 1800,
+  "approved": 600
+}

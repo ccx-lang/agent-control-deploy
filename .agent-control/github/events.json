@@ -7,6 +7,7 @@
     "pull.review": "@reviewer.md#审核 PR",
     "pull.reviewed": "@lead.md#处理审核结论",
     "pull.approved": "@lead.md#核对合并",
+    "pull.release_check": "@lead.md#核对合并",
     "issue.blocked": "@lead.md#处理阻塞",
     "pull.blocked": "@lead.md#处理阻塞"
   }
