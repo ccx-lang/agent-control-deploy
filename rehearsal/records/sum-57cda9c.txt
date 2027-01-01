@@ -1,0 +1,17 @@
+Target branch: rehearsal/draft-release at 57cda9c73966e2a9aa0d0bc6faf696ca7b213c6a
+
+$ rehearsal/sum.sh
+0
+
+$ rehearsal/sum.sh 1 2 3
+6
+
+$ rehearsal/sum.sh -8 +3 0007
+2
+
+$ rehearsal/sum.sh 9223372036854775807 1
+9223372036854775808
+
+$ rehearsal/sum.sh 2 nope
+invalid integer: 'nope'
+[exit 1]
