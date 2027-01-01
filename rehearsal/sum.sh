@@ -1,5 +1,5 @@
 #!/bin/sh
-exec python3 - "$@" <<'PY'
+exec python3 -I - "$@" <<'PY'
 import re
 import sys
 
