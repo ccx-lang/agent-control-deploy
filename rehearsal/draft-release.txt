@@ -2,3 +2,5 @@ passed
 Same-name check rehearsal.
 
 Reviewed branch update rehearsal.
+
+Second reviewed branch update rehearsal.
