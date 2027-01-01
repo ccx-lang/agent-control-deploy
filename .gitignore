@@ -11,3 +11,5 @@ reviewed.txt
 *.pem
 *.key
 /.agent-control-worktrees/
+/.claude/settings.local.json
+/.codex/rules/agent-control.local.rules
