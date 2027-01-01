@@ -4,19 +4,7 @@
 
 ## 安装工具
 
-可以先运行下面的命令，也可以由写作会话读到本节后安装。
-
-```sh
-uv tool install git+https://github.com/ccx-lang/agent-control
-agent-control --version
-```
-
-使用支持 `watch --announce-ready` 的版本。已安装较旧版本时，运行以下命令更新并核对版本。
-
-```sh
-uv tool install --upgrade git+https://github.com/ccx-lang/agent-control
-agent-control --version
-```
+从部署仓库根目录按[安装框架](../README.md#安装框架)安装并核对版本。也可以由写作会话按该章节完成安装。
 
 使用独立工具目录时，场景的 `./run` 会使用 `UV_TOOL_BIN_DIR` 下的 `agent-control`。如果 `codex-monitor` 不在当前的 `PATH`，执行 `export PATH="$(uv tool dir --bin):$PATH"`。
 

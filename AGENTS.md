@@ -1,6 +1,6 @@
 # 演练仓库协作
 
-按 [GitHub 协作配置](docs/github-collaboration.md)使用分配的 GitHub App 操作本仓库。收到通知时按流程步骤和 Skill 处理。主管核对审核通过后合并 PR。
+按 [GitHub 协作配置](docs/github-collaboration.md)使用 `.agent-control/github/` 的角色流程启动监听。收到通知时按流程步骤和 Skill 处理，使用 `agent-control apps run github act` 以分配的 GitHub App 身份操作本仓库。主管核对审核通过后合并 PR。
 
 ## 测试
 
