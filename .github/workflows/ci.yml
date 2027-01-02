@@ -33,3 +33,12 @@ jobs:
         run: |
           sleep 60
           sh -n run
+      - uses: astral-sh/setup-uv@v7
+      - name: Install the pinned framework
+        run: |
+          uv tool install 'git+https://github.com/ccx-lang/agent-control@a7b72cec7eccaa4ed97dcd87c04ef23dcf2ad14f'
+          uv tool dir --bin >> "$GITHUB_PATH"
+      - name: Test push offline
+        run: ./run push test
+      - name: Test poll offline
+        run: ./run poll test

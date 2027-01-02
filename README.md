@@ -11,6 +11,8 @@ agent-control --version
 
 首次安装后若终端找不到命令，运行 `uv tool update-shell` 并重新打开终端。
 
+`Full check` 用同一个框架提交运行 `sh -n run`、`./run push test` 和 `./run poll test`。升级框架时，同时更新上面的安装命令和 [CI 安装步骤](.github/workflows/ci.yml)。
+
 ## 双会话文档审核
 
 在 [collaboration](collaboration/README.md) 启动两个 Codex 会话。写作会话起草发布说明，审核会话退回一次，写作会话修订后再次送审。会话通过本地事件交接，各用独立状态库。参加演练需要登录 Codex。[演练记录](docs/local-codex-rehearsal.md)
