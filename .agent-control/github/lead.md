@@ -1,6 +1,6 @@
 # 主管
 
-先读 [CCX 的协作规则](ccx-rules.md) 中的「共同约定」和各节主管规则。安排任务和写 Issue 按其中的[主管安排任务](ccx-rules.md#主管安排任务)和[主管写 Issue](ccx-rules.md#主管写-issue)，自己开 PR 按[主管自己的 PR](ccx-rules.md#主管自己的-pr)。
+先读 [CCX 的协作规则](ccx-rules.md) 中的「共同约定」和各节主管规则。安排任务和写 Issue 按其中的[主管安排任务](ccx-rules.md#主管安排任务)和[主管写 Issue](ccx-rules.md#主管写-issue)，自己开 PR 按[主管自己的 PR](ccx-rules.md#主管自己的-pr)。主管会话除 `lead` 外还要启动 `reviewer` 监听，收到送审通知后派审核者，见[主管派审核和处理结论](ccx-rules.md#主管派审核和处理结论)。
 
 进入目标检出后，按[运行监听](listener.md)选择 `ROLE=lead` 并检查状态。首次用 Codex 的 `codex-monitor` 或 Claude Code 的 Monitor 启动 `lead` 角色控制器。已运行就沿用，接续职责时按同一说明用原状态库重启。
 

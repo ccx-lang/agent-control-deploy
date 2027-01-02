@@ -7,6 +7,8 @@ agent-control apps run github setup-check
 agent-control apps run github test
 ```
 
+本机还有其他使用 agent-control 的项目时，按[安装指定版本](../.agent-control/github/README.md#安装指定版本)为本仓库单独安装，安装目录名用 `agent-control-deploy`。文档中的 `agent-control` 都指这份安装，命令写它的完整路径。
+
 单独部署一个角色时，按[配置检查](../.agent-control/github/app-setup.md#检查配置)指定本机角色。
 
 | 角色 | 参数 | 流程 |

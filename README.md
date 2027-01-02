@@ -60,7 +60,7 @@ poll 从 PyPI 读取 pip 最新版。新库首次启动默认派发，若已核�
 
 主管、实现者和审核者按 [GitHub 协作配置](docs/github-collaboration.md)部署并运行各自的监听。
 
-上方安装命令对应框架 `0.2.3` 和 GitHub 应用 `1.8.0`。用 `agent-control apps list` 核对应用版本。
+用 `agent-control apps status github` 核对安装的程序是否符合本仓库的发布，`matches` 应为 `true`。
 
 ### 历史验证
 
