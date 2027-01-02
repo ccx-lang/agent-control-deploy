@@ -5,7 +5,7 @@
 在 macOS 或 Linux 使用 Python 3.9+、Git、curl 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装框架不需要 GitHub 账号。从部署仓库根目录执行以下命令。
 
 ```sh
-uv tool install 'git+https://github.com/ccx-lang/agent-control@5da6050be0f7fca643d9d1c0549044b0c884df0a'
+uv tool install 'git+https://github.com/ccx-lang/agent-control@a7b72cec7eccaa4ed97dcd87c04ef23dcf2ad14f'
 agent-control --version
 ```
 
@@ -60,7 +60,7 @@ poll 从 PyPI 读取 pip 最新版。新库首次启动默认派发，若已核�
 
 主管、实现者和审核者按 [GitHub 协作配置](docs/github-collaboration.md)部署并运行各自的监听。
 
-上方安装命令对应框架 `0.2.3` 和 GitHub 应用 `1.8.0`。用 `agent-control apps list` 核对应用版本。
+用 `agent-control apps status github` 核对安装的程序是否符合本仓库的发布，`matches` 应为 `true`。
 
 ### 历史验证
 

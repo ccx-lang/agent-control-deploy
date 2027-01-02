@@ -2,13 +2,15 @@
 
 每个协作角色对应一个 GitHub App。安装版的角色入口用私钥换取令牌，使角色的操作在 GitHub 上显示为该 App 的 Bot。协作流程见[运行监听](listener.md)。
 
-安装后，先从目标检出运行 `agent-control apps run github setup-check`，按结果补齐下面的配置。想手工核对时，可直接按本指南操作。
+安装后，先从目标检出运行 `agent-control apps run github --preview setup-check`，按结果补齐待发布的配置。部署后运行不带 `--preview` 的配置检查。
 
 ## 开始之前
 
 - 用你平时的 GitHub 个人账号操作。组织没有单独的登录，只要你的账号是组织的 Owner 即可。
 - 每个角色一个 App，共三个，依次按[第一次创建](#第一次创建-app)完成。App 已经有了，只想多用一个仓库时，直接看[给已有的 App 增加仓库](#给已有的-app-增加仓库)。
 - 下文的 `ORG` 是组织名。App 建在个人账号下时，从个人的 **Settings** 进入同名菜单。
+
+用 `lead merge` 执行 squash 合并时，目标分支上合并提交的作者显示为创建 PR 的 App。接入前核对项目的署名要求。
 
 ### 检查工具
 
@@ -57,6 +59,8 @@
 | Actions | Read-only（可选） | 可选 | 可选 | 私有仓库启用草稿放行时关联工作流检查 |
 | Discussions、Merge queues | 可选 | 可选 | 可选 | 现有流程不使用 |
 | Workflows | 可选 | 可选 | 可选 | 推送或合并 `.github/workflows/` 中的改动时需要 Read and write |
+
+启用[跨机器版本报告](listener.md#接收发布更新)时，把参与上报的角色 App 的 **Commit statuses** 设为 **Read and write**。主管只查看时沿用 **Read-only**。版本报告以 `agent-control/version/角色` 为状态名称，供主管查看运行版本。项目的必需检查继续使用原有的 CI 状态名称。 [GitHub 提交状态权限](https://docs.github.com/en/rest/commits/statuses#create-a-commit-status)
 
 公开仓库允许任何人读取，缺少只读权限时也可能正常工作，换成私有仓库才会返回 403 或 404，所以请按表设置。
 
@@ -121,7 +125,7 @@ agent-control apps run github setup-check --role implementer
 
 检查通过时退出码为 `0`，确认有缺项时为 `1`，只有请求失败或必需项未能核查时为 `2`。报告中的 `NOT CHECKED` 表示缺少前置条件或无法获取证据。GitHub 请求失败有独立诊断。App 身份和安装权限使用 App 签名查询。标签优先走公开接口。公开接口看不到标签或受到限流时，申请一个仅覆盖目标仓库、仅有 Issues 或 Pull requests 读取权限的短期安装令牌。命令只读取仓库数据，无需个人登录、不会保存凭据，也不会创建状态库。
 
-若所有已检查的 App 都无法读取标签，在 GitHub 的 **Issues → Labels** 页面与 `labels.json` 手工核对。遇到网络失败或限流时可稍后重试。分支保护、规则集和实际会话投递由维护者在对应环境验证。需要预览某个角色的业务查询和通知时，再运行 `agent-control apps run github role implementer check --probe`。
+若所有已检查的 App 都无法读取标签，在 GitHub 的 **Issues → Labels** 页面与 `labels.json` 手工核对。遇到网络失败或限流时可稍后重试。分支保护、规则集和实际会话投递由维护者在对应环境验证。查看正式部署的业务查询和通知结果，用 `agent-control apps run github role implementer check --probe`。检查维护检出的未发布配置时，在 `github` 后加 `--preview`。
 
 ### 可选配置
 
@@ -129,13 +133,13 @@ Webhook 唤醒、GitHub CLI 的个人登录和会话放行示例均按需要配�
 
 ## 项目的送审检查
 
-安装版角色命令使用 GitHub App 令牌推送，并停用项目的 Git 钩子，避免检出中的代码在带有 App 凭据的环境中运行。实现者在自己的会话中按[送审前检查](github-skills.md#送审前检查)运行项目规定的检查。
+安装版角色命令使用 GitHub App 令牌推送，并停用项目的 Git 钩子，避免检出中的代码在带有 App 凭据的环境中运行。PR 作者在自己的会话中按[送审前检查](github-skills.md#送审前检查)运行项目规定的检查。
 
 建议将必须遵守的项目检查同时放进 CI，并设为目标分支的必需检查。能在 PR 草稿阶段运行的检查，尽早在开启或更新草稿时触发。触发方式见[草稿放行](#草稿放行)。
 
 ## 草稿放行
 
-项目需要在主管放行后才运行完整 CI 时，在检出根目录的 `.agent-control/github/drafts.json` 设置 `enabled` 为 `true`。默认值为 `false`。各角色使用相同配置。更新旧安装用 `agent-control apps update github`，原状态库接续使用。
+项目需要在主管放行后才运行完整 CI 时，在检出根目录的 `.agent-control/github/drafts.json` 设置 `enabled` 为 `true`。默认值为 `false`。修改后按[更新 GitHub 应用](README.md#更新-github-应用)发布并部署，各角色沿用原状态库。主管监听启动时读取部署副本，角色操作命令每次运行时读取同一副本。
 
 ```json
 {"enabled": true, "start_timeout_seconds": 600}
@@ -151,7 +155,11 @@ Webhook 唤醒、GitHub CLI 的个人登录和会话放行示例均按需要配�
 
 每个 PR 放行后至少要有一项检查实际报告。工作流按路径过滤时，若改动未命中任何路径，可能没有运行报告，合并会持续判为缺失。配置至少一项覆盖所有放行 PR 的检查。
 
-目标分支要求 PR 保持最新时，主管按角色流程申请同步。下一次送审仍在草稿上，审核者确认新头后由主管重新放行。普通模式使用相同的角色命令和新头审核。 [同步目标分支](github-skills.md#update-base)
+一直等不到检查时，从目标检出运行 `gh pr view N --json mergeable,isDraft,statusCheckRollup`，也可查看 PR 页面的合并区。把 `N` 换成 PR 编号。若 `mergeable` 为 `UNKNOWN`，等 GitHub 算出结果再核对。目标分支有冲突时，`mergeable` 为 `CONFLICTING`，GitHub Actions 的 `pull_request` 工作流不会触发，可能一直没有检查结果。由 PR 作者在功能分支解决冲突后重新送审，按新头审核、放行，再核对新一轮检查。符合[同步条件](github-skills.md#update-base)时用同步流程。 [GitHub 工作流排错](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows#triggering-event-conditions)
+
+目标分支要求 PR 保持最新时，主管按角色流程申请同步。下一次送审仍在草稿上，审核者确认新头后由主管放行。普通模式使用相同的角色命令和新头审核。 [同步目标分支](github-skills.md#update-base)
+
+启用草稿放行时，`approved` 从通过、失败或缺失等轮到主管处理的状态开始计时，完整 CI 仍处于 `waiting` 或 `running` 时，超过默认的 600 秒也不会触发停滞提醒。`stalls.json` 的 `approved` 按主管跟进窗口设置为正整数秒，普通模式从观察到 `status:approved` 就计时，CI 较长时可把运行时间也计入该阈值，修改后用原状态库重启主管监听。
 
 重跑产生新的检查结果会通知主管，包括再次失败。查询失败期间保留已有待办。检查查询连续失败满 `start_timeout_seconds` 时，主管会收到一次 `unavailable` 通知，通过 `task ID` 读取 `data.release_check.error` 查看原因。重启保留已累计时间，停机时间跳过。查询恢复后照常报告新结果，相同结果沿用原待办。外部供应方原地覆盖结果且沿用原标识和时间时，查询中断期间的重跑会沿用原待办。出现失败、缺失或草稿状态持续不一致后，主管迟迟没有处理会收到停滞提醒。运行中、失败或有必需检查未报告时，合并命令会拒绝。收到状态不一致提示时，主管核对 PR 与标签，按原操作重试，或退回草稿后重新审核和放行。
 
@@ -161,7 +169,7 @@ Webhook 唤醒、GitHub CLI 的个人登录和会话放行示例均按需要配�
 
 照平时的方式打开 Claude Code 或 Codex 会话，再让它担任一个角色，例如：
 
-> 你是本仓库的实现者。请读 `.agent-control/github/implementer.md`。
+> 你是本仓库的实现者。用 `agent-control apps status github` 定位部署副本，请阅读其中的 `implementer.md`。
 
 主管和审核者分别使用 `lead.md` 和 `reviewer.md`。角色文件给出本角色的监听入口，并链接共用的启动、检查和重启步骤。
 
@@ -190,10 +198,10 @@ Webhook 唤醒、GitHub CLI 的个人登录和会话放行示例均按需要配�
    (umask 077; set -C; mkdir -p "$key_dir" && openssl rand -hex 32 > "$key_dir/webhook.secret")
    ```
 
-2. 在两个终端分别启动接收器与 HTTPS 隧道。把 `YOUR-DOMAIN` 换成实际隧道域名。从同一项目的检出启动接收器和角色监听。
+2. 在两个终端分别启动接收器与 HTTPS 隧道。把 `YOUR-DOMAIN` 换成实际隧道域名。从同一项目的检出启动接收器和角色监听。默认端口为 `8080`。沿用其他端口时，把两条命令中的 `8080` 都换成同一个端口。
 
    ```sh
-   agent-control apps run github webhook
+   agent-control apps run github webhook --port 8080
    ```
 
    ```sh
@@ -202,4 +210,4 @@ Webhook 唤醒、GitHub CLI 的个人登录和会话放行示例均按需要配�
 
 3. 在为本机选定的 App 上启用 Webhook。把 **Webhook URL** 设为 `https://YOUR-DOMAIN/webhook`，**Content type** 设为 `application/json`。在本机编辑器打开刚生成的 `webhook.secret`，复制十六进制字符串本身并粘贴到 App 的 **Secret** 字段。主管或实现者 App 订阅 **Issues**、**Pull request**、**Pull request review**。为评论唤醒启用 **Issue comment** 和 **Pull request review comment**。审核者 App 同时订阅 **Pull request** 和 **Pull request review**。保存后在 **Recent deliveries** 检查 `ping` 是否返回 `204`。 [创建 Webhook](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks) · [验证投递签名](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)
 
-接收器绑定 `127.0.0.1:8080`，限制请求体为 1 MiB、读取时间为 5 秒。有效投递通过本地信号唤醒同一用户、同一仓库的角色监听。GitHub 不会自动重投失败的投递，监听仍按 60 秒查询兜底。 [失败投递处理](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries)
+接收器绑定 `127.0.0.1` 的所选端口，限制请求体为 1 MiB、读取时间为 5 秒。有效投递通过本地信号唤醒同一用户、同一仓库的角色监听。GitHub 不会自动重投失败的投递，监听仍按 60 秒查询兜底。 [失败投递处理](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries)

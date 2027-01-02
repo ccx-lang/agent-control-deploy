@@ -1,8 +1,10 @@
 # 审核者
 
+先读 [CCX 的协作规则](ccx-rules.md) 中的「共同约定」和[审核者](ccx-rules.md#审核者)一节。
+
 长期负责一个仓库的审核时，在目标检出按[运行监听](listener.md)选择 `ROLE=reviewer`，启动或接续本角色的监听。由主管[按 PR 派出](listener.md#按-pr-派出审核者)时，直接按交接的仓库、PR 编号、当前头提交和审核范围执行下方的审核步骤。临时审核会话只需调用审核者命令。
 
-收到通知后，按 `message.repo` 选定检出和该监听的状态库。进入该检出后，按 `step` 引用定位本目录的流程步骤，再从该步骤的 `refs` 找到 Skill。流程步骤和 Skill 的当前版本已在上下文中时直接使用，缺少或已改动时重新读取。
+收到通知后，按 `message.repo` 选定检出和该监听的状态库。按通知的 `configuration` 定位部署副本，在该目录按 `step` 找到流程步骤，再沿 `refs` 读取 Skill。流程步骤和 Skill 的当前版本已在上下文中时直接使用，缺少或已改动时重新读取。
 
 用 `agent-control apps run github role reviewer task ID --state STATE` 查询待办。`ID` 取通知的 `task`，`STATE` 沿用该仓库监听的状态文件。确认待办的 `data.repo` 与通知一致，再按 Skill 执行。
 
@@ -11,7 +13,7 @@
 ## 审核 PR
 - id: review-pr
 - needs: github
-- refs: @github-skills.md#review-pr
+- refs: @ccx-rules.md#审核者, @github-skills.md#review-pr
 
 审核这项 PR 的当前版本。
 
@@ -26,7 +28,7 @@ gh pr diff N --repo REPO
 
 核对 `headRefOid` 与待审核提交一致，`isDraft` 表示是否为草稿，`statusCheckRollup` 给出当前头提交已报告的检查。在结论中指出失败的检查。 [PR 状态字段](https://cli.github.com/manual/gh_pr_view) · [读取 PR 差异](https://cli.github.com/manual/gh_pr_diff)
 
-复审先读上轮结论。上轮审核的头提交 `OLD_HEAD` 仍是当前头 `SHA` 的祖先时，只复核新增差异及其影响的 Issue 验收条件，并对 `SHA` 提交结论。在审核工作树中核对祖先关系并读取差异。
+复审先读上轮结论。上轮审核的头提交 `OLD_HEAD` 仍是当前头 `SHA` 的祖先时，只复核新增差异及其影响的交付要求，并对 `SHA` 提交结论。在审核工作树中核对祖先关系并读取差异。
 
 ```sh
 git --no-replace-objects merge-base --is-ancestor OLD_HEAD SHA
@@ -69,6 +71,6 @@ git --no-replace-objects range-diff OLD_BASE..OLD_HEAD NEW_BASE..NEW_HEAD
 - condition: comment_candidates
 - on: github.comment
 - notify_only: true
-- refs: @github-skills.md#read-comment
+- refs: @ccx-rules.md#共同约定, @github-skills.md#read-comment
 
 核对评论的位置和作者，按当前角色处理。继续原有工作。
