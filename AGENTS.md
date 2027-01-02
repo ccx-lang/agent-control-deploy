@@ -10,7 +10,7 @@
 
 ## 推送与 PR
 
-标题用 `type(scope): Summary`，英文，不超过 72 个字符。CI 失败时，用 `gh run view RUN_ID --log-failed` 查看失败步骤，在原分支增加提交修正，再重新送审。
+标题用 `type(scope): Summary`，英文，不超过 72 个字符。正文写出完整的验证命令，审核者可以直接重跑。角色配置的离线用例用 `agent-control apps run github --preview test`。CI 失败时，用 `gh run view RUN_ID --log-failed` 查看失败步骤，在原分支增加提交修正，再重新送审。
 
 ## 演练 CCX 的协作规则
 
