@@ -5,7 +5,7 @@
 在 macOS 或 Linux 使用 Python 3.9+、Git、curl 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。安装框架不需要 GitHub 账号。从部署仓库根目录执行以下命令。
 
 ```sh
-uv tool install 'git+https://github.com/ccx-lang/agent-control@5da6050be0f7fca643d9d1c0549044b0c884df0a'
+uv tool install 'git+https://github.com/ccx-lang/agent-control@a7b72cec7eccaa4ed97dcd87c04ef23dcf2ad14f'
 agent-control --version
 ```
 
